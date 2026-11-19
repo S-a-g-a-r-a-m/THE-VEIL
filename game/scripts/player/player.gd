@@ -7,7 +7,8 @@ extends CharacterBody3D
 @export var jump_velocity: float = 4.5
 @export var gravity: float = 12.0
 @export var rotation_speed: float = 10.0
-
+@export var acceleration: float = 20.0
+@export var deceleration: float = 25.0
 # Camera settings
 @export var mouse_sensitivity: float = 0.003
 
@@ -86,14 +87,33 @@ func _physics_process(delta: float) -> void:
 	).normalized()
 
 	# Walking and sprinting
+	# Walking and sprinting
 	var current_speed := walk_speed
 
 	if Input.is_action_pressed("sprint"):
 		current_speed = sprint_speed
 
-	# Apply horizontal movement
-	velocity.x = direction.x * current_speed
-	velocity.z = direction.z * current_speed
+# Calculate target movement velocity
+	var target_velocity := direction * current_speed
+
+# Choose acceleration or deceleration
+	var movement_rate := acceleration
+
+	if direction.length() < 0.1:
+		movement_rate = deceleration
+
+# Smoothly adjust horizontal velocity
+	velocity.x = move_toward(
+	velocity.x,
+	target_velocity.x,
+	movement_rate * delta
+)
+
+	velocity.z = move_toward(
+	velocity.z,
+	target_velocity.z,
+	movement_rate * delta
+)
 
 	# Rotate the character towards movement direction
 	if direction.length() > 0.1:
