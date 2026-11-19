@@ -1,0 +1,3 @@
+res://scenes/player/player.tscn
+res://scripts/player/player.gd
+res://scenes/world/test_world.tscn

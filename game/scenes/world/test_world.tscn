@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://03sdhpgsuk5g"]
+
+[ext_resource type="PackedScene" uid="uid://dqetu3bq4c1ws" path="res://scenes/player/player.tscn" id="1_tjl6x"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vo0s0"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_bschh"]
+
+[node name="TestWorld" type="Node3D" unique_id=410553434]
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=1097207650]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=685007423]
+transform = Transform3D(30, 0, 0, 0, 1, 0, 0, 0, 30, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_vo0s0")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1699687349]
+transform = Transform3D(30, 0, 0, 0, 1, 0, 0, 0, 30, 0, -0.5, 0)
+mesh = SubResource("BoxMesh_bschh")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1392888648]
+transform = Transform3D(0.8660254, 0.35355338, -0.35355338, 0, 0.70710677, 0.70710677, 0.5, -0.6123724, 0.6123724, 0, 0, 0)
+
+[node name="Player" parent="." unique_id=1539432767 instance=ExtResource("1_tjl6x")]
