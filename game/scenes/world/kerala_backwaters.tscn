@@ -1,0 +1,151 @@
+[gd_scene format=3]
+
+[ext_resource type="Terrain3DAssets" path="res://assets/materials/new_terrain_3d_assets.tres" id="1_a202f"]
+[ext_resource type="Shader" path="res://assets/materials/backwater.gdshader" id="2_water"]
+[ext_resource type="PackedScene" path="res://scenes/player/kerala_boat.tscn" id="3_boat"]
+[ext_resource type="PackedScene" path="res://assets/models/kerala_village_zone.glb" id="5_i5arm"]
+[ext_resource type="Script" path="res://scripts/player/kerala_boat.gd" id="5_jsk3o"]
+[ext_resource type="Shader" path="res://assets/materials/lovecraft_blood_sky.gdshader" id="6_sky"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/kalari_enemy.tscn" id="7_4arys"]
+[ext_resource type="Script" path="res://scripts/enemies/kalari_enemy.gd" id="8_6iypd"]
+[ext_resource type="PackedScene" path="res://assets/models/kerala_manor_downloaded.glb" id="9_4arys"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sky"]
+shader = ExtResource("6_sky")
+shader_parameter/sky_top_color = Color(0.015, 0.012, 0.028, 1)
+shader_parameter/sky_horizon_color = Color(0.16, 0.025, 0.045, 1)
+shader_parameter/ground_color = Color(0.02, 0.008, 0.012, 1)
+shader_parameter/moon_direction = Vector3(-0.35, 0.24, -0.905)
+shader_parameter/moon_core_color = Color(0.95, 0.14, 0.08, 1)
+shader_parameter/moon_halo_color = Color(0.55, 0.03, 0.06, 1)
+shader_parameter/moon_size = 0.065
+
+[sub_resource type="Sky" id="Sky_noarx"]
+sky_material = SubResource("ShaderMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_a0tk4"]
+background_mode = 2
+sky = SubResource("Sky_noarx")
+ambient_light_source = 2
+ambient_light_color = Color(0.14, 0.08, 0.12, 1)
+ambient_light_energy = 0.35
+tonemap_mode = 2
+ssr_enabled = true
+ssao_enabled = true
+glow_enabled = true
+glow_intensity = 0.95
+glow_bloom = 0.28
+fog_enabled = true
+fog_light_color = Color(0.12, 0.035, 0.055, 1)
+fog_density = 0.0095
+fog_sky_affect = 0.45
+
+[sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_noarx"]
+_shader_parameters = {
+&"bias_distance": null,
+&"blend_sharpness": null,
+&"depth_blur": null,
+&"distant_normal_scale": null,
+&"flat_terrain_normals": null,
+&"general_uniforms": null,
+&"ground_level": null,
+&"mipmap_bias": null,
+&"mipmaps": null,
+&"private": null,
+&"region_blend": null
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_water"]
+render_priority = 0
+shader = ExtResource("2_water")
+shader_parameter/shallow_color = Color(0.06, 0.12, 0.1, 0.92)
+shader_parameter/deep_color = Color(0.015, 0.035, 0.03, 0.99)
+shader_parameter/foam_color = Color(0.32, 0.16, 0.16, 0.55)
+shader_parameter/depth_fade_distance = 9.5
+shader_parameter/shore_foam_width = 0.55
+shader_parameter/roughness = 0.04
+shader_parameter/metallic = 0.32
+shader_parameter/wind_direction = Vector2(0.85, -0.52)
+shader_parameter/wind_strength = 1.25
+shader_parameter/wave_speed = 0.85
+shader_parameter/wave_height = 0.075
+shader_parameter/wind_vibration_strength = 0.65
+shader_parameter/normal_strength = 0.95
+shader_parameter/moon_direction = Vector3(-0.35, 0.24, -0.905)
+shader_parameter/moon_reflection_color = Color(1, 0.12, 0.06, 1)
+shader_parameter/moon_reflection_strength = 8.5
+shader_parameter/moon_glitter_sharpness = 340.0
+shader_parameter/moon_path_width = 0.42
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_water"]
+material = SubResource("ShaderMaterial_water")
+size = Vector2(2048, 2048)
+subdivide_width = 128
+subdivide_depth = 128
+
+[node name="Node3D" type="Node3D" unique_id=1813990275]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1407691011]
+environment = SubResource("Environment_a0tk4")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=326737873]
+transform = Transform3D(0.93246, -0.0866, 0.3507, 0, 0.9708, 0.24, -0.3613, -0.2238, 0.9052, 0, 0, 0)
+light_color = Color(0.88, 0.28, 0.24, 1)
+light_energy = 0.58
+shadow_enabled = true
+
+[node name="Terrain3D" type="Terrain3D" parent="." unique_id=1620802507]
+data_directory = "res://terrain_data"
+material = SubResource("Terrain3DMaterial_noarx")
+assets = ExtResource("1_a202f")
+displacement_sharpness = 0.5
+top_level = true
+metadata/_edit_lock_ = true
+
+[node name="Water" type="MeshInstance3D" parent="." unique_id=1948273615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2, 0)
+mesh = SubResource("PlaneMesh_water")
+
+[node name="KeralaBoat" type="Node3D" parent="." unique_id=1052602346 instance=ExtResource("3_boat")]
+transform = Transform3D(0.5358836, -0.010594018, 0.84422535, -0.004783854, 0.99986714, 0.015583754, -0.8442782, -0.012389729, 0.53576183, -34, -1.1830584, 12)
+script = ExtResource("5_jsk3o")
+
+[node name="KeralaVillageZone" type="Node3D" parent="." unique_id=49020807 instance=ExtResource("5_i5arm")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.5, 0.25, 0)
+
+[node name="JettyLanternNorth" type="OmniLight3D" parent="." unique_id=1840021001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 1.4, -11.5)
+light_color = Color(1, 0.62, 0.25, 1)
+light_energy = 3.2
+omni_range = 16.0
+
+[node name="JettyLanternSouth" type="OmniLight3D" parent="." unique_id=1840021002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 1.4, 9.5)
+light_color = Color(1, 0.62, 0.25, 1)
+light_energy = 3.2
+omni_range = 16.0
+
+[node name="MarketLantern" type="OmniLight3D" parent="." unique_id=1840021003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 3, -1.5)
+light_color = Color(1, 0.58, 0.22, 1)
+light_energy = 4.5
+omni_range = 24.0
+
+[node name="EnemyGhatSentinel" type="Node3D" parent="." unique_id=240932344 instance=ExtResource("7_4arys")]
+transform = Transform3D(0.16996716, 0, -0.98544973, 0, 1, 0, 0.98544973, 0, 0.16996716, -8.2, 0.25, -1.5)
+script = ExtResource("8_6iypd")
+
+[node name="EnemyShoreGuard" type="Node3D" parent="." unique_id=321816232 instance=ExtResource("7_4arys")]
+transform = Transform3D(-0.22720204, 0, -0.9738476, 0, 1, 0, 0.9738476, 0, -0.22720204, -7.5, 0.25, 8.5)
+script = ExtResource("8_6iypd")
+
+[node name="EnemyMarketStalker" type="Node3D" parent="." unique_id=1517965216 instance=ExtResource("7_4arys")]
+transform = Transform3D(0.0707372, 0, -0.997495, 0, 1, 0, 0.997495, 0, 0.0707372, 1.5, 0.25, 2)
+script = ExtResource("8_6iypd")
+
+[node name="EnemyTempleWarden" type="Node3D" parent="." unique_id=1624928549 instance=ExtResource("7_4arys")]
+transform = Transform3D(-0.41614684, 0, -0.9092974, 0, 1, 0, 0.9092974, 0, -0.41614684, 13, 0.25, -9.5)
+script = ExtResource("8_6iypd")
+
+[node name="KeralaManor_Downloaded" type="Node3D" parent="." unique_id=1852486225 instance=ExtResource("9_4arys")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 14.5, 0.25, -20)

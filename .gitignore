@@ -1,0 +1,31 @@
+# Godot 4+ local editor & import cache (NEVER track in Git; causes cross-OS merge conflicts)
+.godot/
+game/.godot/
+**/.godot/
+
+# Godot-specific ignores
+*.translation
+
+# Note: DO NOT ignore *.uid or *.import files!
+# Godot 4.7 uses .uid and .import files to keep uid:// resource references consistent across team members.
+
+# Mono-specific ignores
+.mono/
+data_*/
+mono_crash.*.json
+
+# OS / Editor temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+*.tmp
+*.bak
+*.swp
+*.log
+
+# Python / Blender / Mocap cache
+__pycache__/
+*.pyc
+*.blend1
+*.blend2
