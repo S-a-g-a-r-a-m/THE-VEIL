@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/kalari_enemy.tscn" id="7_4arys"]
 [ext_resource type="Script" path="res://scripts/enemies/kalari_enemy.gd" id="8_6iypd"]
 [ext_resource type="PackedScene" path="res://assets/models/kerala_manor_downloaded.glb" id="9_4arys"]
+[ext_resource type="PackedScene" path="res://assets/models/temple_optimized.glb" id="10_temple"]
+[ext_resource type="PackedScene" path="res://assets/models/dead_tree_optimized.glb" id="11_dtree"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sky"]
 shader = ExtResource("6_sky")
@@ -149,3 +151,13 @@ script = ExtResource("8_6iypd")
 
 [node name="KeralaManor_Downloaded" type="Node3D" parent="." unique_id=1852486225 instance=ExtResource("9_4arys")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 14.5, 0.25, -20)
+
+[node name="AncientTemple" type="Node3D" parent="." unique_id=1852486226 instance=ExtResource("10_temple")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 22.0, 0.25, 18.0)
+
+[node name="DeadTreeNorth" type="Node3D" parent="." unique_id=1852486227 instance=ExtResource("11_dtree")]
+transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, 12.0, 0.25, 11.5)
+
+[node name="DeadTreeSouth" type="Node3D" parent="." unique_id=1852486228 instance=ExtResource("11_dtree")]
+transform = Transform3D(-0.5, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.5, 12.5, 0.25, 24.5)
+
